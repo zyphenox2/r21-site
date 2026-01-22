@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Reta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #6fbf8e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .card {
+      background: #e9f5ee;
+      width: 90%;
+      max-width: 500px;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      color: #2f3e34;
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .button {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    button {
+      background: #2f7f5f;
+      color: white;
+      border: none;
+      padding: 10px 26px;
+      font-size: 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <div class="card" id="cardText"></div>
+
+    <div class="button">
+      <button onclick="nextCard()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const paragraphs = [
+      "Reta, sometimes I think about how strange life is—that out of all the chaos, all the noise, I somehow found you. And it doesn’t feel dramatic or cinematic; it feels steady. Like something that wasn’t rushed, wasn’t forced, just… right. You came into my life quietly and stayed loudly, and that’s something I don’t take lightly.",
+
+      "You have this way of existing that calms me without trying. Even on days when everything feels heavy, the thought of you makes things feel manageable. Not perfect—just bearable. And that matters more than people realize. You don’t fix me, and you don’t need to. You just remind me why it’s worth standing back up.",
+
+      "I admire you more than I say. Not just for the good days, but for how you handle the bad ones. The way you feel deeply, care honestly, and still keep moving forward—that strength isn’t loud, but it’s real. And I see it. I always have. If the world ever makes you doubt yourself, know that I never will.",
+
+      "What we have isn’t built on constant words or promises—it’s built on understanding. On choosing each other even when it’s not easy. On patience, effort, and trust. That’s rare, Reta. And I protect rare things. I don’t play with them, and I don’t let them go.",
+
+      "So if you ever wonder where you stand with me, let me make it simple: you’re not a phase, not a moment, not a convenience. You’re someone I choose—again and again—with clarity. And I’m not going anywhere."
+    ];
+
+    let index = 0;
+    const card = document.getElementById("cardText");
+
+    card.textContent = paragraphs[0];
+
+    function nextCard() {
+      card.style.opacity = 0;
+
+      setTimeout(() => {
+        index = (index + 1) % paragraphs.length;
+        card.textContent = paragraphs[index];
+        card.style.opacity = 1;
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
